@@ -1,5 +1,14 @@
 const gridContainer = document.querySelector('.grid-container');
-const input = document.querySelector('input');
+
+const themeSwitcher =document.querySelector(".dark-light")
+
+themeSwitcher.addEventListener('click', function () {
+  if (themeSwitcher.src.includes('icon-sun.svg')) {
+    themeSwitcher.src = 'assets/images/icon-moon.svg';
+  } else {
+    themeSwitcher.src = 'assets/images/icon-sun.svg';
+  }
+});
  
 
 fetch('./data.json')
@@ -10,7 +19,7 @@ fetch('./data.json')
     const cardsHTML = data
       .map(
         card => `
-       <div class="card">
+       <div class="card" data-active="${card.isActive}">
           <div class="card-top">
             <img class="card-img" src="${card.logo}" alt="${card.name}" />
             <div class="card-info">
@@ -31,4 +40,6 @@ fetch('./data.json')
       .join('');
 
     gridContainer.insertAdjacentHTML('beforeend', cardsHTML);
+
+    
   });
